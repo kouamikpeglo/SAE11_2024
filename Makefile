@@ -7,9 +7,10 @@ but : blocus
 # CHAPITRE 2 : VARIABLES
 
 OFILES = grille.o\
+	 jeu.o\
+	 ecrans.o\
+	 menu.o\
 	 main.o
-
-#jeu.o ecrans.o menu.o
 
 CC = gcc
 
@@ -21,7 +22,11 @@ main.o : grille.h
 
 grille.o : grille.h
 
+jeu.o : jeu.h
 
+ecrans.o : ecrans.h
+
+menu.o : menu.h
 
 #CHAPITRE 4 : DEPENDANCES AVEC COMMANDES
 
