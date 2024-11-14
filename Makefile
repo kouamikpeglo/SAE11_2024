@@ -7,9 +7,11 @@ but : blocus
 # CHAPITRE 2 : VARIABLES
 
 OFILES = grille.o\
-	 jeu.o\
-	 ecrans.o\
 	 menu.o\
+	 jeu.o\
+	 fin.o\
+	 PvP.o\
+	 PvBot.o\
 	 main.o
 
 CC = gcc
@@ -18,20 +20,22 @@ CFLAGS = -Wall -ansi -pedantic -g
 
 # CHAPITRE 3 : DEPENDANCES (REGLES IMPLICITES)
 
-main.o : grille.h 
+main.o : grille.h jeu.h menu.h
 
 grille.o : grille.h
 
 jeu.o : jeu.h
 
-ecrans.o : ecrans.h
-
 menu.o : menu.h
+
+jeu.o : jeu.h PvP.h PvBot.h
+
+fin.o : fin.h
 
 #CHAPITRE 4 : DEPENDANCES AVEC COMMANDES
 
 blocus : $(OFILES)
-	$(CC) $(CFLAGS) -o blocus $(OFILES)
+	$(CC) $(CFLAGS) -o blocus $(OFILES) -lgraph
 
 #CHAPITRE 5 : NETTOYAGE DES FICHIERS GENERES
 
