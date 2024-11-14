@@ -1,22 +1,28 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void definegrille(int taille){
-	int i, j, *grille;
-	grille = (int*) calloc(taille, sizeof(int));
-	for(i=0 ; i<=taille ; i++){
-		for(j=0 ; i<=taille ; i++){
-			grille[i][j]=0;
-		}
-	}
-	free(grille);
+int** definegrille(int taille) {
+    int i, j;
+    int** grille = (int**) calloc(taille, sizeof(int*)); 
+
+    for (i = 0; i < taille; i++) {
+        grille[i] = (int*) calloc(taille, sizeof(int)); 
+    }
+
+       for (i = 0; i < taille; i++) {
+        for (j = 0; j < taille; j++) {
+            grille[i][j] = 0;
+        }
+    }
+
+    return grille;
 }
 
-int main(void){
-	int taille;
-	printf("De quelle taille voulez-vous que la grille soit ?");
-	scanf("%d", &taille);
-	definegrille(taille);
-	printf("%4d", grille);
-	return EXIT_SUCCESS;
+void liberergrille(int** grille, int taille) {
+	int i;
+    for (i = 0; i < taille; i++) {
+        free(grille[i]); 
+    }
+    free(grille);  
 }
+
