@@ -8,7 +8,6 @@ but : blocus
 
 OFILES = grille.o\
 	 menu.o\
-	 jeu.o\
 	 fin.o\
 	 PvP.o\
 	 PvBot.o\
@@ -24,13 +23,15 @@ main.o : grille.h jeu.h menu.h
 
 grille.o : grille.h
 
-jeu.o : jeu.h
-
-menu.o : menu.h
+menu.o : menu.h PvP.h PvBot.h
 
 jeu.o : jeu.h PvP.h PvBot.h
 
 fin.o : fin.h
+
+PvP.o : PvP.h
+
+PvBot.o : PvBot.h
 
 #CHAPITRE 4 : DEPENDANCES AVEC COMMANDES
 

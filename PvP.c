@@ -1,6 +1,11 @@
-#include <stdio.h>
-#include <stdlib.h>
+#include <graph.h>
 
-void pvp(){
+#include"grille.h"
 
+void pvp(void){
+	int taille = 3;
+	int** grille;
+	grille = definegrille(taille);
+	liberergrille(grille, taille);
+	/*choisirgrille();*/
 }
