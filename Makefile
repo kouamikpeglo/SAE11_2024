@@ -25,13 +25,11 @@ grille.o : grille.h
 
 menu.o : menu.h PvP.h PvBot.h
 
-jeu.o : jeu.h PvP.h PvBot.h
-
 fin.o : fin.h
 
-PvP.o : PvP.h
+PvP.o : PvP.h grille.h
 
-PvBot.o : PvBot.h
+PvBot.o : PvBot.h grille.h
 
 #CHAPITRE 4 : DEPENDANCES AVEC COMMANDES
 
