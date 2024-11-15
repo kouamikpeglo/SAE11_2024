@@ -11,8 +11,9 @@ int menu(void) {
 	bleu = CouleurParComposante(0,174,239);
 	orange = CouleurParComposante(247,148,30);
 	running = 1;
+	InitialiserGraphique();
 	CreerFenetre(0,0,600, 600);
-	ChargerImageFond("./fondmenu.png");
+	ChargerImageFond("./Images/fondmenu.png");
 	/* Faire des petits contours aux boutons */
 	ChoisirCouleurDessin(noir);
 	RemplirRectangle(99,379,162,52);
@@ -38,12 +39,14 @@ int menu(void) {
 			x = _X;
 			y = _Y;
 			if(x>100 && x<260 && y>380 && y<430){
-				/* Mode PvsP */
+				pvp();
 			} else if(x>340 && x<500 && y>380 && y<430){
 				/* Mode PvsBot */
 			} else if(x>460 && x<570 && y>530 && y<560){
+				FermerGraphique();
 				return EXIT_SUCCESS;
 			}
 		}
 	}
 }
+

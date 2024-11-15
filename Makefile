@@ -27,7 +27,7 @@ menu.o : menu.h PvP.h PvBot.h
 
 fin.o : fin.h
 
-PvP.o : PvP.h grille.h
+PvP.o : PvP.h grille.h 
 
 PvBot.o : PvBot.h grille.h
 
