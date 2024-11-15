@@ -3,9 +3,9 @@
 #include"grille.h"
 
 void pvp(void){
-	int taille = 3;
+	int taille=3;
 	int** grille;
+	choisirgrille();
 	grille = definegrille(taille);
-	liberergrille(grille, taille);
-	/*choisirgrille();*/
+	liberergrille(grille,taille);
 }
