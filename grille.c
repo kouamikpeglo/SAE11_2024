@@ -39,6 +39,7 @@ int choisirgrille(void){
 	FermerGraphique();
 	InitialiserGraphique();
 	CreerFenetre(0, 0, 600, 600);
+	ChargerImageFond("./Images/fond_choix_grille.jpg");
 	EcrireTexte(70,50,"Choisissez la taille de votre grille",2);
 
 	/* Definition des sprites donc des images pour les boutons */
