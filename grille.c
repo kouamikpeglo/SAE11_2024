@@ -32,9 +32,8 @@ void liberergrille(int** grille, int taille) {
 int choisirgrille(void){
 	int trois, quatre, cinq, six, sept, huit, neuf;
 	int x,y,running;
-	couleur noir, blanc;
+	couleur noir;
 	running=1;
-	blanc = CouleurParComposante(255,255,255);
 	noir = CouleurParComposante(0,0,0);
 	FermerGraphique();
 	InitialiserGraphique();
@@ -74,17 +73,24 @@ int choisirgrille(void){
 	DessinerRectangle(370,300,60,60);
 
 	/* Dessiner le bouton pour retourner à l'accueil */
-	RemplirRectangle(459,529,112,32);
-	RemplirRectangle(460,530,110,30);
-	ChoisirCouleurDessin(blanc);
-	EcrireTexte(492,550,"Retour",0);
 	while(running){ 
 		if(SourisCliquee()){
 			x = _X;
 			y = _Y;
-			if(x>460 && x<570 && y>530 && y<560){
-				FermerGraphique();
-				menu();
+			if(x>200 && x<260 && y>180 && y<240){
+				return 3;
+			} else if(x>270 && x<330 && y>180 && y<240){
+				return 4;
+			} else if(x>340 && x<400 && y>180 && y<240){
+				return 5;
+			} else if(x>160 && x<220 && y>300 && y<360){
+				return 6;
+			} else if(x>230 && x<290 && y>300 && y<360){
+				return 7;
+			} else if(x>300 && x<360 && y>300 && y<360){
+				return 8;
+			} else if(x>370 && x<430 && y>300 && y<360){
+				return 9;
 			}
 		}
 	}

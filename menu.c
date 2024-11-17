@@ -43,7 +43,7 @@ int menu(void) {
 			} else if(x>340 && x<500 && y>380 && y<430){
 				/* Mode PvsBot */
 			} else if(x>460 && x<570 && y>530 && y<560){
-				FermerGraphique();
+				FermerGraphique();	
 				return EXIT_SUCCESS;
 			}
 		}
