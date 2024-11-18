@@ -6,7 +6,7 @@
 
 int jeu(int taille) {
 	InitialiserGraphique(); 
-	CreerFenetre(100, 100, 600, 600);
+	CreerFenetre(0, 0, 600, 600);
 	dessinergrille(taille);
 	return EXIT_SUCCESS;
 }
