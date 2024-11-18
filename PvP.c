@@ -1,7 +1,15 @@
 #include <graph.h>
+#include <stdlib.h>
 #include <stdio.h>
 
 #include"grille.h"
+
+int jeu(int taille) {
+	InitialiserGraphique(); 
+	CreerFenetre(100, 100, 600, 600);
+	dessinergrille(taille);
+	return EXIT_SUCCESS;
+}
 
 void pvp(void){
 	int taille, i, j;
@@ -14,5 +22,7 @@ void pvp(void){
 		}
 		printf("\n");
 	}
+	FermerGraphique();
+	jeu(taille);
 	liberergrille(grille,taille);
 }

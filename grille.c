@@ -95,3 +95,24 @@ int choisirgrille(void){
 		}
 	}
 }
+
+void dessinergrille(int taille) {
+	int Taille_cellule, i, x, y;
+	Taille_cellule = 50;
+	int largeurGrille = taille * Taille_cellule;
+	int hauteurGrille = taille * Taille_cellule;
+
+	/* Lignes horizontales */
+	for (i = 0; i <= taille; i++) {
+		y = i * Taille_cellule;
+		DessinerSegment(0, y, largeurGrille, y);
+	}
+
+	/* Lignes verticales */
+	for (i = 0; i <= taille; i++) {
+		x = i * Taille_cellule;
+		DessinerSegment(x, 0, x, hauteurGrille);
+	}
+}
+
+

@@ -7,4 +7,6 @@ void liberergrille(int** grille, int taille); /* Libérer la mémoire allouée p
 
 int choisirgrille(void); /* Dessiner la page pour choisir la grille */
 
+void dessinergrille(int taille); /* Fonction pour dessiner la grille */
+
 #endif
