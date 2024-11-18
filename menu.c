@@ -1,11 +1,8 @@
 #include <graph.h>
 #include <stdlib.h>
 
-#include "PvP.h"
-#include "PvBot.h"
-
 int menu(void) {
-	int running, x, y;
+	int running, x, y, mode;
 	couleur orange, bleu, noir;
 	noir = CouleurParComposante(0,0,0);
 	bleu = CouleurParComposante(0,174,239);
@@ -39,12 +36,14 @@ int menu(void) {
 			x = _X;
 			y = _Y;
 			if(x>100 && x<260 && y>380 && y<430){
-				pvp();
+				mode = 1; /* Code de sortie pour le pvp */
+				return mode;
 			} else if(x>340 && x<500 && y>380 && y<430){
-				/* Mode PvsBot */
+				mode = 2; /* Code de sortie pour le pvbot */
+				return mode;
 			} else if(x>460 && x<570 && y>530 && y<560){
-				FermerGraphique();	
-				return EXIT_SUCCESS;
+				mode = 0; /* Code de sortie pour quitter le jeu */
+				return mode;
 			}
 		}
 	}

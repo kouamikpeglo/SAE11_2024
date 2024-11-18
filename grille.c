@@ -2,8 +2,6 @@
 #include <stdlib.h>
 #include <graph.h>
 
-#include "menu.h"
-
 int** definegrille(int taille) {
 	int i, j;
 	int** grille = (int**) calloc(taille, sizeof(int*)); 
@@ -35,7 +33,6 @@ int choisirgrille(void){
 	couleur noir;
 	running=1;
 	noir = CouleurParComposante(0,0,0);
-	FermerGraphique();
 	InitialiserGraphique();
 	CreerFenetre(0, 0, 600, 600);
 	ChargerImageFond("./Images/fond_choix_grille.jpg");
@@ -72,7 +69,6 @@ int choisirgrille(void){
 	DessinerRectangle(300,300,60,60);
 	DessinerRectangle(370,300,60,60);
 
-	/* Dessiner le bouton pour retourner à l'accueil */
 	while(running){ 
 		if(SourisCliquee()){
 			x = _X;
@@ -97,25 +93,23 @@ int choisirgrille(void){
 }
 
 void dessinergrille(int taille) {
-	int Taille_cellule, i, xa, xb, ya, yb, largeurGrille, hauteurGrille, base;
+	int Taille_cellule, i, x, y, largeurGrille, hauteurGrille, base;
 	base = 100;
 	Taille_cellule = 50;
 	largeurGrille = taille * Taille_cellule;
 	hauteurGrille = taille * Taille_cellule;
-
+	FermerGraphique();
+	InitialiserGraphique(); 
+	CreerFenetre(0, 0, 600, 600);
 	/* Lignes horizontales */
 	for (i = 0; i <= taille; i++) {
-		ya = i * Taille_cellule;
-		yb = ya + base;
-		DessinerSegment(100, ya, largeurGrille, yb);
+		y = base + i * Taille_cellule;
+		DessinerSegment(base, y, base + largeurGrille, y);
 	}
 
 	/* Lignes verticales */
 	for (i = 0; i <= taille; i++) {
-		xa = i * Taille_cellule;
-		xb = xa + base;
-		DessinerSegment(xa, 100, xb, hauteurGrille);
+		x = base + i * Taille_cellule;
+		DessinerSegment(x, base, x, base + hauteurGrille);
 	}
 }
-
-

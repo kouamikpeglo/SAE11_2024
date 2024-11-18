@@ -5,10 +5,7 @@
 #include"grille.h"
 
 int jeu(int taille) {
-	InitialiserGraphique(); 
-	CreerFenetre(0, 0, 600, 600);
 	dessinergrille(taille);
-	return EXIT_SUCCESS;
 }
 
 void pvp(void){
@@ -22,7 +19,6 @@ void pvp(void){
 		}
 		printf("\n");
 	}
-	FermerGraphique();
 	jeu(taille);
 	liberergrille(grille,taille);
 }
