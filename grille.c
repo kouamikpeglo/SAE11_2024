@@ -93,8 +93,9 @@ int choisirgrille(void){
 }
 
 void dessinergrille(int taille) {
-	int Taille_cellule, i, x, y, largeurGrille, hauteurGrille, base;
-	base = 100;
+	int Taille_cellule, i, x, y, largeurGrille, hauteurGrille, base, running;
+	running = 1;
+	base = 75;
 	Taille_cellule = 50;
 	largeurGrille = taille * Taille_cellule;
 	hauteurGrille = taille * Taille_cellule;
@@ -111,5 +112,8 @@ void dessinergrille(int taille) {
 	for (i = 0; i <= taille; i++) {
 		x = base + i * Taille_cellule;
 		DessinerSegment(x, base, x, base + hauteurGrille);
+	}
+	while(running){
+
 	}
 }

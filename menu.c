@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 int menu(void) {
-	int running, x, y, mode;
+	int running, x, y;
 	couleur orange, bleu, noir;
 	noir = CouleurParComposante(0,0,0);
 	bleu = CouleurParComposante(0,174,239);
@@ -36,14 +36,11 @@ int menu(void) {
 			x = _X;
 			y = _Y;
 			if(x>100 && x<260 && y>380 && y<430){
-				mode = 1; /* Code de sortie pour le pvp */
-				return mode;
+				return 1; /* Code de sortie pour le pvp */
 			} else if(x>340 && x<500 && y>380 && y<430){
-				mode = 2; /* Code de sortie pour le pvbot */
-				return mode;
+				return 2; /* Code de sortie pour le pvbot */
 			} else if(x>460 && x<570 && y>530 && y<560){
-				mode = 0; /* Code de sortie pour quitter le jeu */
-				return mode;
+				return 0; /* Code de sortie pour quitter le jeu */
 			}
 		}
 	}

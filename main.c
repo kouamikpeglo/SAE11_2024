@@ -13,9 +13,9 @@ int main(void){
 	FermerGraphique();
 	if(mode==1){
 		pvp();
-	} /* else if(mode==2){
+	} else if(mode==2){
 		pvbot();
-	} */ else if(mode==0){
+	} else if(mode==0){
 		return EXIT_SUCCESS;
 	}
 }

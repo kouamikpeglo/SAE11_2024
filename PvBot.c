@@ -2,10 +2,11 @@
 
 #include "grille.h"
 
-void pvbot(void){
-	int taille=3;
+int pvbot(void){
+	int taille;
 	int** grille;
+	taille = choisirgrille();
 	grille = definegrille(taille);
+	dessinergrille(taille);
 	liberergrille(grille, taille);
-	choisirgrille();
 }
