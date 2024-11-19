@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <graph.h>
 
-int** definegrille(int taille) {
+int** definegrille(int x, int y) {
 	int i, j;
 	int** grille = (int**) calloc(taille, sizeof(int*)); 
 
@@ -89,31 +89,5 @@ int choisirgrille(void){
 				return 9;
 			}
 		}
-	}
-}
-
-void dessinergrille(int taille) {
-	int Taille_cellule, i, x, y, largeurGrille, hauteurGrille, base, running;
-	running = 1;
-	base = 75;
-	Taille_cellule = 50;
-	largeurGrille = taille * Taille_cellule;
-	hauteurGrille = taille * Taille_cellule;
-	FermerGraphique();
-	InitialiserGraphique(); 
-	CreerFenetre(0, 0, 600, 600);
-	/* Lignes horizontales */
-	for (i = 0; i <= taille; i++) {
-		y = base + i * Taille_cellule;
-		DessinerSegment(base, y, base + largeurGrille, y);
-	}
-
-	/* Lignes verticales */
-	for (i = 0; i <= taille; i++) {
-		x = base + i * Taille_cellule;
-		DessinerSegment(x, base, x, base + hauteurGrille);
-	}
-	while(running){
-
 	}
 }

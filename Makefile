@@ -11,6 +11,7 @@ OFILES = grille.o\
 	 fin.o\
 	 PvP.o\
 	 PvBot.o\
+	 definirposition.o\
 	 main.o
 
 CC = gcc
@@ -27,9 +28,11 @@ menu.o : menu.h
 
 fin.o : fin.h
 
-PvP.o : PvP.h grille.h 
+PvP.o : PvP.h grille.h definirposition.h
 
-PvBot.o : PvBot.h grille.h
+PvBot.o : PvBot.h grille.h definirposition.h
+
+definirposition.o : definirposition.h
 
 #CHAPITRE 4 : DEPENDANCES AVEC COMMANDES
 
