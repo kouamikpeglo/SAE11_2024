@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <graph.h>
 
-int** definegrille(int x, int y) {
+int** definegrille(int taille) {
 	int i, j;
 	int** grille = (int**) calloc(taille, sizeof(int*)); 
 

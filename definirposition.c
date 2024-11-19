@@ -27,7 +27,7 @@ int posmaxY(int taille){
 	if(taille==3){
 		maxY=75;
 	}
-	for(y=3 ; y<=taille ; y){
+	for(y=3 ; y<=taille ; y++){
 		maxY+=50;
 	}
 	return maxY;

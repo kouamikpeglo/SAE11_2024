@@ -32,12 +32,12 @@ int jeu1(int taille) {
 }
 
 void pvp(void){
-	int taille, i, j, x, y;
+	int taille, i, j; /* x, y;*/
 	int** grille;
-	taille = choisirgrille();
+	taille = choisirgrille(); /*
 	x = posmaxX(taille);
-	y = posmaxY(taille);
-	grille = definegrille(x, y);
+	y = posmaxY(taille); */
+	grille = definegrille(taille);
 	for(i=0;i<taille;i++){
 		for(j=0;j<taille;j++){
 			printf("%d", grille[i][j]);
