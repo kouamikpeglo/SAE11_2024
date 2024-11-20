@@ -10,13 +10,14 @@ int menu(void) {
 	running = 1;
 	InitialiserGraphique();
 	CreerFenetre(0,0,600, 600);
-	ChargerImageFond("./Images/fondmenu.png");
+	ChargerImageFond("./Images/linuxvswindows.jpg");
 	/* Faire des petits contours aux boutons */
 	ChoisirCouleurDessin(noir);
 	RemplirRectangle(99,379,162,52);
 	RemplirRectangle(339,379,162,52);
 	RemplirRectangle(459,529,112,32);
 	RemplirRectangle(209,159,192,62);
+	RemplirRectangle(175,230,250,50);
 	/* Dessiner les boutons */
 	ChoisirCouleurDessin(bleu);
 	RemplirRectangle(100,380,160,50);
@@ -31,6 +32,8 @@ int menu(void) {
 	EcrireTexte(492,550,"Quitter",0);
 	/* Nom du jeu */
 	EcrireTexte(240,200,"BLOCUS", 2);
+	ChoisirCouleurDessin(CouleurParComposante(255,255,255));
+	EcrireTexte(185,265,"Edition Windows vs Linux",1);
 	while(running){
 		if(SourisCliquee()){
 			x = _X;
