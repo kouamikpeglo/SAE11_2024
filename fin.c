@@ -1,8 +1,7 @@
 #include <graph.h>
 
 int fin(void){
-
-	int running, x, y;
+	int running;
 	couleur orange, bleu, noir;
 	noir = CouleurParComposante(0,0,0);
 	bleu = CouleurParComposante(0,174,239);
@@ -27,7 +26,7 @@ int fin(void){
 	EcrireTexte(492,550,"Quitter",0);
 	EcrireTexte(70,550,"Rejouer",0);
 	/* Ecran de fin*/
-	EcrireTexte(270,200,"FIN !!", 2);
+	EcrireTexte(270,200,"FIN !", 2);
 	EcrireTexte(140,300,"Felicitations  a gagner", 2);
 	while(running){
 		

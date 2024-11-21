@@ -7,14 +7,14 @@
 #include "PvBot.h"
 
 int main(void){
-	int mode;
+	int mode, victoire;
 	InitialiserGraphique();
 	mode = menu();
 	FermerGraphique();
 	if(mode==1){
-		pvp();
+		victoire = pvp();
 	} else if(mode==2){
-		pvbot();
+		victoire = pvbot();
 	} else if(mode==0){
 		return EXIT_SUCCESS;
 	}

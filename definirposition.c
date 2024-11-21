@@ -44,6 +44,8 @@ void position(int taille, int mouseX, int mouseY,int maxX,int maxY, int* pospers
 		if (indiceX < taille && indiceY < taille) {
 			posperso[0] = base + indiceX * lcase; /* Position X */
 			posperso[1] = base + indiceY * lcase; /* Position Y */
+			posperso[2] = (posperso[0] - base) / 50 + 1; /* Indice X */
+			posperso[3] = (posperso[1] - base) / 50 + 1; /* Indice Y */
 		}
 	}
 }

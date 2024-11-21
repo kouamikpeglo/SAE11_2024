@@ -1,6 +1,5 @@
-#include <stdio.h>
-#include <stdlib.h>
 #include <graph.h>
+#include <stdlib.h>
 
 int** definegrille(int taille) {
 	int i, j;

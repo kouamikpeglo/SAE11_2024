@@ -29,7 +29,7 @@ int jeu2(int taille){
 	}
 }
 int pvbot(void){
-	int taille;
+	int taille, victoire;
 	int** grille;
 	taille = choisirgrille();
 	grille = definegrille(taille);
