@@ -11,11 +11,10 @@
 
 int posmaxX(int taille){
 	int x, maxX;
-	taille = taille - 2;
-	if(taille==3){
-		maxX=75;
-	}
-	for(x=3 ; x<=taille ; x++){
+	for(x=1 ; x<=taille ; x++){
+		if(x==1){
+			maxX=75;
+		}
 		maxX+=50;
 	}
 	return maxX;
@@ -23,12 +22,28 @@ int posmaxX(int taille){
 
 int posmaxY(int taille){
 	int y, maxY;
-	taille = taille - 2;
-	if(taille==3){
-		maxY=75;
-	}
-	for(y=3 ; y<=taille ; y++){
+	for(y=1 ; y<=taille ; y++){
+		if(y==1){
+			maxY=75;
+		}
 		maxY+=50;
 	}
 	return maxY;
+}
+
+void position(int taille, int mouseX, int mouseY,int maxX,int maxY, int* posperso){
+	int base, lcase, indiceX, indiceY;
+	lcase =50;
+	base = 75;
+	posperso[0]=base;
+	if(mouseX>base && mouseX<maxX && mouseY>base && mouseY<maxY){
+		int indiceX = (mouseX - base) / lcase;
+		int indiceY = (mouseY - base) / lcase;
+
+		/* Vérification des limites de la grille */
+		if (indiceX < taille && indiceY < taille) {
+			posperso[0] = base + indiceX * lcase; /* Position X */
+			posperso[1] = base + indiceY * lcase; /* Position Y */
+		}
+	}
 }
