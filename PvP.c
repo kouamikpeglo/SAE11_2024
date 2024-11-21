@@ -42,9 +42,9 @@ int jeu1(int taille, int maxX, int maxY, int** grille) {
 				AfficherSprite(linux, posperso[0], posperso[1]);
 				indexX = (posperso[0] - base) / 50 + 1;
 				indexY = (posperso[1] - base) / 50 + 1;
-				grille[indexX][indexY]=8; /* Code dans la grille pour linux */
 				ancienXlinux=indexX;
 				ancienYlinux=indexY;
+				grille[indexX][indexY]=8; /* Code dans la grille pour linux */
 				tour++;
 			}
 		}
@@ -67,9 +67,9 @@ int jeu1(int taille, int maxX, int maxY, int** grille) {
 				AfficherSprite(windows, posperso[0], posperso[1]);
 				indexX = (posperso[0] - base) / 50 + 1;
 				indexY = (posperso[1] - base) / 50 + 1;
-				grille[indexX][indexY]=7; /* Code dans la grille pour windows */
 				ancienXwindows=indexX;
 				ancienYwindows=indexY;
+				grille[indexX][indexY]=7; /* Code dans la grille pour windows */
 				tour++;
 			}
 		}
@@ -95,12 +95,12 @@ int jeu1(int taille, int maxX, int maxY, int** grille) {
 				position(taille, mouseX, mouseY, maxX, maxY, posperso);
 				indexX = (posperso[0] - base) / 50 + 1;
 				indexY = (posperso[1] - base) / 50 + 1;
+				ancienXlinux=indexX;
+				ancienYlinux=indexY;
 				posperso[0]+=5;
 				posperso[1]+=5;
 				AfficherSprite(linux, posperso[0], posperso[1]);
 				grille[indexX][indexY]=8; /* Code dans la grille pour linux */
-				ancienXlinux=indexX;
-				ancienYlinux=indexY;
 				tour++;
 			}
 		}
