@@ -5,6 +5,7 @@
 #include "menu.h"
 #include "PvP.h"
 #include "PvBot.h"
+#include "fin.h"
 
 int main(void){
 	int mode, victoire;
@@ -18,4 +19,5 @@ int main(void){
 	} else if(mode==0){
 		return EXIT_SUCCESS;
 	}
+	fin(victoire);
 }

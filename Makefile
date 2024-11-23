@@ -20,7 +20,7 @@ CFLAGS = -Wall -ansi -pedantic -g
 
 # CHAPITRE 3 : DEPENDANCES (REGLES IMPLICITES)
 
-main.o : grille.h menu.h PvP.h PvBot.h
+main.o : grille.h menu.h PvP.h PvBot.h fin.h
 
 grille.o : grille.h
 

@@ -6,7 +6,7 @@
 #include "definirposition.h"
 
 int jeu1(int taille, int maxX, int maxY, int** grille) {
-	int Taille_cellule = 50, i, x, y, largeurGrille, hauteurGrille, base = 75, victoire = 0, mouseX, mouseY, posperso[4];
+	int Taille_cellule = 50, x, i, y, largeurGrille, hauteurGrille, base = 75, victoire = 0, mouseX, mouseY, posperso[4];
 	int linux, windows, croixbleue, croixnoire, tour = 0, ancienXwindows, ancienYwindows, ancienXlinux, ancienYlinux; /* Passage a la ligne pour plus de lisibilité */
 	largeurGrille = taille * Taille_cellule;
 	hauteurGrille = taille * Taille_cellule;
@@ -37,13 +37,15 @@ int jeu1(int taille, int maxX, int maxY, int** grille) {
 			}
 			if(mouseX > base && mouseX < maxX && mouseY > base && mouseY < maxY){
 				position(taille, mouseX, mouseY, maxX, maxY, posperso);
-				posperso[0]+=5;
-				posperso[1]+=5;
-				AfficherSprite(linux, posperso[0], posperso[1]);
-				ancienXlinux=posperso[2];
-				ancienYlinux=posperso[3];
-				grille[posperso[2]][posperso[3]]=8; /* Code dans la grille pour linux */
-				tour++;
+				if(grille[posperso[2]][posperso[3]]==0){
+					posperso[0]+=5;
+					posperso[1]+=5;
+					AfficherSprite(linux, posperso[0], posperso[1]);
+					ancienXlinux=posperso[2];
+					ancienYlinux=posperso[3];
+					grille[posperso[2]][posperso[3]]=8; /* Code dans la grille pour linux */
+					tour++;
+				}
 			}
 		}
 		ChoisirCouleurDessin(CouleurParComposante(255,255,255));
@@ -59,13 +61,15 @@ int jeu1(int taille, int maxX, int maxY, int** grille) {
 			}
 			if(mouseX > base && mouseX < maxX && mouseY > base && mouseY < maxY){
 				position(taille, mouseX, mouseY, maxX, maxY, posperso);
-				posperso[0]+=5;
-				posperso[1]+=5;
-				AfficherSprite(windows, posperso[0], posperso[1]);
-				ancienXwindows=posperso[2];
-				ancienYwindows=posperso[3];
-				grille[posperso[2]][posperso[3]]=7; /* Code dans la grille pour windows */
-				tour++;
+				if(grille[posperso[2]][posperso[3]]==0){
+					posperso[0]+=5;
+					posperso[1]+=5;
+					AfficherSprite(windows, posperso[0], posperso[1]);
+					ancienXwindows=posperso[2];
+					ancienYwindows=posperso[3];
+					grille[posperso[2]][posperso[3]]=7; /* Code dans la grille pour windows */
+					tour++;
+				}
 			}
 		}
 		ChoisirCouleurDessin(CouleurParComposante(255,255,255));
@@ -80,8 +84,16 @@ int jeu1(int taille, int maxX, int maxY, int** grille) {
 				mouseY = _Y;
 			}
 			if(mouseX > base && mouseX < maxX && mouseY > base && mouseY < maxY){
+				position(taille, mouseX, mouseY, maxX, maxY, posperso);
+				if(grille[posperso[2]+1][posperso[3]]!=0 && grille[posperso[2]+1][posperso[3]+1]!=0 && grille[posperso[2]][posperso[3]+1]!=0 && grille[posperso[2]-1][posperso[3]+1]!=0 && grille[posperso[2]-1][posperso[3]]!=0 && grille[posperso[2]-1][posperso[3]-1]!=0 && grille[posperso[2]][posperso[3]-1] && grille[posperso[2]+1][posperso[3]-1]!=0){ /* Condition de victoire */
+					FermerGraphique();
+					LibererSprite(windows);
+					LibererSprite(linux);
+					LibererSprite(croixbleue);
+					LibererSprite(croixnoire);
+					return 1; /* Code de victoire de windows */
+				}
 				if(grille[posperso[2]][posperso[3]]==0){
-					position(taille, mouseX, mouseY, maxX, maxY, posperso);
 					posperso[0] += 5; /* Centrer le sprite */
 					posperso[1] += 5;
 					AfficherSprite(linux, posperso[0], posperso[1]); /* Afficher le sprite sur la nouvelle position */
@@ -101,14 +113,45 @@ int jeu1(int taille, int maxX, int maxY, int** grille) {
 			mouseX=0;
 			mouseY=0;
 			ChoisirCouleurDessin(CouleurParComposante(0,0,0));
-			EcrireTexte(100,30,"Joueur Windows bouge son pion",2);
+			EcrireTexte(100,30,"Joueur Linux place une croix",2);
 			if(SourisCliquee()){
 				mouseX = _X;
 				mouseY = _Y;
 			}
+			position(taille, mouseX, mouseY, maxX, maxY, posperso);
 			if(mouseX > base && mouseX < maxX && mouseY > base && mouseY < maxY){
+				position(taille, mouseX, mouseY, maxX, maxY, posperso);
 				if(grille[posperso[2]][posperso[3]]==0){
-					position(taille, mouseX, mouseY, maxX, maxY, posperso);
+					posperso[0]+=5;
+					posperso[1]+=5;
+					AfficherSprite(croixnoire, posperso[0], posperso[1]);
+					grille[posperso[2]][posperso[3]]=6; /* Code dans la grille pour les croix */
+					tour++;
+				}
+			}
+		}
+		ChoisirCouleurDessin(CouleurParComposante(255,255,255));
+		RemplirRectangle(0,0,600,75);
+		while(tour==4){
+			mouseX=0;
+			mouseY=0;
+			ChoisirCouleurDessin(CouleurParComposante(0,0,0));
+			EcrireTexte(100,30,"Joueur Windows bouge son pion",2);
+			if(SourisCliquee()){
+				mouseX = _X;
+				mouseY = _Y;		
+			}
+			if(mouseX > base && mouseX < maxX && mouseY > base && mouseY < maxY){
+				position(taille, mouseX, mouseY, maxX, maxY, posperso);
+				if(grille[posperso[2]+1][posperso[3]]!=0 && grille[posperso[2]+1][posperso[3]+1]!=0 && grille[posperso[2]][posperso[3]+1]!=0 && grille[posperso[2]-1][posperso[3]+1]!=0 && grille[posperso[2]-1][posperso[3]]!=0 && grille[posperso[2]-1][posperso[3]-1]!=0 && grille[posperso[2]][posperso[3]-1] && grille[posperso[2]+1][posperso[3]-1]!=0){ /* Condition de victoire */
+					FermerGraphique();
+					LibererSprite(windows);
+					LibererSprite(linux);
+					LibererSprite(croixbleue);
+					LibererSprite(croixnoire);
+					return 2; /* Code de victoire de linux */
+				}
+				if(grille[posperso[2]][posperso[3]]==0){
 					posperso[0] += 5; /* Centrer le sprite */
 					posperso[1] += 5;
 					AfficherSprite(windows, posperso[0], posperso[1]); /* Afficher le sprite sur la nouvelle position */
@@ -124,26 +167,6 @@ int jeu1(int taille, int maxX, int maxY, int** grille) {
 		}
 		ChoisirCouleurDessin(CouleurParComposante(255,255,255));
 		RemplirRectangle(0,0,600,75);
-		while(tour==4){
-			mouseX=0;
-			mouseY=0;
-			ChoisirCouleurDessin(CouleurParComposante(0,0,0));
-			EcrireTexte(100,30,"Joueur Linux place une croix",2);
-			if(SourisCliquee()){
-				mouseX = _X;
-				mouseY = _Y;
-			}
-			position(taille, mouseX, mouseY, maxX, maxY, posperso);
-			if(mouseX > base && mouseX < maxX && mouseY > base && mouseY < maxY){
-				posperso[0]+=5;
-				posperso[1]+=5;
-				AfficherSprite(croixnoire, posperso[0], posperso[1]);
-				grille[posperso[2]][posperso[3]]=6; /* Code dans la grille pour les croix */
-				tour++;
-			}
-		}
-		ChoisirCouleurDessin(CouleurParComposante(255,255,255));
-		RemplirRectangle(0,0,600,75);
 		while(tour==5){
 			mouseX=0;
 			mouseY=0;
@@ -155,17 +178,21 @@ int jeu1(int taille, int maxX, int maxY, int** grille) {
 			}
 			position(taille, mouseX, mouseY, maxX, maxY, posperso);
 			if(mouseX > base && mouseX < maxX && mouseY > base && mouseY < maxY){
-				posperso[0]+=5;
-				posperso[1]+=5;
-				AfficherSprite(croixbleue, posperso[0], posperso[1]);
-				grille[posperso[2]][posperso[3]]=6; /* Code dans la grille pour les croix */
-				tour=2; /* On retourne au tour suivant */
+				position(taille, mouseX, mouseY, maxX, maxY, posperso);
+				if(grille[posperso[2]][posperso[3]]==0){
+					posperso[0]+=5;
+					posperso[1]+=5;
+					AfficherSprite(croixbleue, posperso[0], posperso[1]);
+					grille[posperso[2]][posperso[3]]=6; /* Code dans la grille pour les croix */
+					tour=2; /* On retourne au tour suivant */
+				}
 			}
 		}
 	}
 }
+
 int pvp(void){
-	int taille, i, j, maxX, maxY, victoire;
+	int taille, maxX, maxY, victoire;
 	int** grille;
 	taille = choisirgrille(); 
 	maxX = posmaxX(taille);
