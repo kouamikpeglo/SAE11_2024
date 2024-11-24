@@ -93,7 +93,7 @@ int jeu1(int taille, int maxX, int maxY, int** grille) {
 					LibererSprite(croixnoire);
 					return 1; /* Code de victoire de windows */
 				}
-				if(grille[posperso[2]][posperso[3]]==0){
+				if(grille[posperso[2]][posperso[3]]==0 && (posperso[3] <= ancienYlinux+1 && posperso[3] >= ancienYlinux-1) && (posperso[2] <= ancienXlinux+1 && posperso[2] >= ancienXlinux-1)){ /* Limiter les déplacements aux cases adjacentes */
 					posperso[0] += 5; /* Centrer le sprite */
 					posperso[1] += 5;
 					AfficherSprite(linux, posperso[0], posperso[1]); /* Afficher le sprite sur la nouvelle position */
@@ -151,7 +151,7 @@ int jeu1(int taille, int maxX, int maxY, int** grille) {
 					LibererSprite(croixnoire);
 					return 2; /* Code de victoire de linux */
 				}
-				if(grille[posperso[2]][posperso[3]]==0){
+				if(grille[posperso[2]][posperso[3]]==0 && (posperso[3] <= ancienYwindows+1 && posperso[3] >= ancienYwindows-1) && (posperso[2] <= ancienXwindows+1 && posperso[2] >= ancienXwindows-1)){
 					posperso[0] += 5; /* Centrer le sprite */
 					posperso[1] += 5;
 					AfficherSprite(windows, posperso[0], posperso[1]); /* Afficher le sprite sur la nouvelle position */

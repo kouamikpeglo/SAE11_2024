@@ -8,7 +8,8 @@
 #include "fin.h"
 
 int main(void){
-	int mode, victoire;
+	int mode, victoire, rejouer;
+	while(jeu){
 	InitialiserGraphique();
 	mode = menu();
 	FermerGraphique();
@@ -19,5 +20,6 @@ int main(void){
 	} else if(mode==0){
 		return EXIT_SUCCESS;
 	}
-	fin(victoire);
+       	fin(victoire);
+	}
 }

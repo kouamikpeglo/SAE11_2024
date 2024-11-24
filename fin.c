@@ -39,7 +39,8 @@ int fin(int victoire){
 			sourisY = _Y;
 		}
 		if(sourisX>40 && sourisX<150 && sourisY>530 && sourisY<560){
-
+			FermerGraphique();
+			return 1;
 		} else if(sourisX>460 && sourisX<570 && sourisY>530 && sourisY<560){
 			FermerGraphique();
 			return EXIT_SUCCESS;
