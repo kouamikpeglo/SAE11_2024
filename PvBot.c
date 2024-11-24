@@ -91,7 +91,7 @@ int jeu2(int taille, int maxX, int maxY, int** grille) {
 					LibererSprite(linux);
 					LibererSprite(croixbleue);
 					LibererSprite(croixnoire);
-					return 1; /* Code de victoire de windows */
+					return 3; /* Code de victoire de l'ia */
 				}
 				if(grille[posperso[2]][posperso[3]]==0 && (posperso[3] <= ancienYlinux+1 && posperso[3] >= ancienYlinux-1) && (posperso[2] <= ancienXlinux+1 && posperso[2] >= ancienXlinux-1)){ /* Limiter les déplacements aux cases adjacentes */
 					posperso[0] += 5; /* Centrer le sprite */

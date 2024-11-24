@@ -32,6 +32,8 @@ int fin(int victoire){
 		EcrireTexte(100,300,"Felicitations windows a gagne!", 2);
 	} else if(victoire==2){
 		EcrireTexte(100,300,"Felicitations linux a gagne!", 2);
+	} else if(victoire==3){
+		EcrireTexte(100,300,"Felicitations l'ia a gagne!", 2);
 	}
 	while(running){
 		if(SourisCliquee()){
