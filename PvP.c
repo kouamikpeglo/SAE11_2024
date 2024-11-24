@@ -1,6 +1,5 @@
 #include <graph.h>
 #include <stdlib.h>
-#include <stdio.h>
 
 #include "grille.h"
 #include "definirposition.h"
