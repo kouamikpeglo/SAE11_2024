@@ -8,18 +8,18 @@
 #include "fin.h"
 
 int main(void){
-	int mode, victoire, rejouer;
+	int mode, victoire, jeu=1;
 	while(jeu){
-	InitialiserGraphique();
-	mode = menu();
-	FermerGraphique();
-	if(mode==1){
-		victoire = pvp();
-	} else if(mode==2){
-		victoire = pvbot();
-	} else if(mode==0){
-		return EXIT_SUCCESS;
-	}
-       	fin(victoire);
+		InitialiserGraphique();
+		mode = menu();
+		FermerGraphique();
+		if(mode==1){
+			victoire = pvp();
+		} else if(mode==2){
+			victoire = pvbot();
+		} else if(mode==0){
+			return EXIT_SUCCESS;
+		}
+		jeu = fin(victoire);
 	}
 }
