@@ -33,7 +33,8 @@ int fin(int victoire){
 	} else if(victoire==2){
 		EcrireTexte(100,300,"Felicitations linux a gagne!", 2);
 	} else if(victoire==3){
-		EcrireTexte(100,300,"Felicitations l'ia a gagne!", 2);
+		EcrireTexte(150,300,"N'y a-t-il donc plus d'espoir ", 2);
+		EcrireTexte(180,340,"pour les humains..", 2);
 	}
 	while(running){
 		if(SourisCliquee()){
