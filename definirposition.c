@@ -37,8 +37,8 @@ void position(int taille, int mouseX, int mouseY,int maxX,int maxY, int* pospers
 	base = 75;
 	posperso[0]=base;
 	if(mouseX>base && mouseX<maxX && mouseY>base && mouseY<maxY){
-		int indiceX = (mouseX - base) / lcase;
-		int indiceY = (mouseY - base) / lcase;
+		indiceX = (mouseX - base) / lcase;
+		indiceY = (mouseY - base) / lcase;
 
 		/* Vérification des limites de la grille */
 		if (indiceX < taille && indiceY < taille) {
